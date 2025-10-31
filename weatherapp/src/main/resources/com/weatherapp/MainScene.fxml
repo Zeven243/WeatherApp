@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" stylesheets="@Main.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.weatherapp.MainController">
+   <children>
+      <!-- Sidebar -->
+      <VBox id="sidebar" prefWidth="80.0" styleClass="sidebar" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <Button prefWidth="80.0" text="Weather" />
+            <Button prefWidth="80.0" text="Cities" />
+            <Button prefWidth="80.0" text="Map" />
+            <Button prefWidth="80.0" text="Settings" />
+         </children>
+         <padding>
+            <Insets top="20.0" />
+         </padding>
+      </VBox>
+
+      <!-- Scrollable Main Content -->
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="root" vbarPolicy="AS_NEEDED" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="80.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <content>
+            <VBox fx:id="mainContent" spacing="10.0" styleClass="root">
+               <children>
+                  <HBox spacing="10.0">
+                     <children>
+                        <TextField id="TextFieldAreaData" fx:id="InputFieldAreaText" alignment="CENTER" promptText="Search for cities" styleClass="search-field" HBox.hgrow="ALWAYS" />
+                        <ToggleButton fx:id="unitToggle" onAction="#toggleUnits" selected="true" text="°C / km/h" />
+                     </children>
+                  </HBox>
+                  
+                  <!-- Current Weather Section -->
+                  <HBox id="currentWeather" alignment="CENTER" spacing="20.0">
+                     <VBox alignment="CENTER_LEFT" spacing="5.0">
+                        <Label fx:id="cityLabel" styleClass="city-name" text="City" />
+                        <Label fx:id="chanceOfRainLabel" styleClass="small-text" text="Chance of rain: 0%" />
+                        <Label fx:id="currentTempLabel" styleClass="large-temp" text="31°" />
+                     </VBox>
+                     <ImageView fx:id="currentIcon" fitHeight="100.0" fitWidth="100.0" preserveRatio="true" />
+                  </HBox>
+                  
+                  <!-- Today's Forecast (Hourly) -->
+                  <VBox spacing="5.0">
+                     <Label styleClass="section-title" text="TODAY'S FORECAST" />
+                     <ScrollPane fitToHeight="true" hbarPolicy="AS_NEEDED" styleClass="transparent-scroll" vbarPolicy="NEVER">
+                        <content>
+                           <HBox fx:id="hourlyForecastPane" spacing="10.0" />
+                        </content>
+                        <padding>
+                           <Insets bottom="10.0" /> <!-- Add bottom padding to avoid obstruction -->
+                        </padding>
+                     </ScrollPane>
+                  </VBox>
+                  
+                  <!-- Air Conditions -->
+                  <VBox spacing="5.0">
+                     <Label styleClass="section-title" text="AIR CONDITIONS" />
+                     <GridPane fx:id="airConditionsGrid" hgap="10.0" vgap="5.0">
+                        <!-- Populated dynamically -->
+                     </GridPane>
+                  </VBox>
+                  
+                  <!-- 7-Day Forecast -->
+                  <VBox spacing="5.0">
+                     <Label styleClass="section-title" text="7-DAY FORECAST" />
+                     <VBox fx:id="forecastPane" spacing="10.0" />
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+            </VBox>
+         </content>
+      </ScrollPane>
+
+      <ProgressIndicator fx:id="progressIndicator" disable="true" layoutX="287.0" layoutY="180.0" progress="-1.0" AnchorPane.leftAnchor="80.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+   </children>
+</AnchorPane>
